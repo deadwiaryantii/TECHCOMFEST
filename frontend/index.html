@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenTera - Kelola Sampah, Dapatkan Reward</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="/images/logo.png" alt="GreenTera Logo" style="height: 40px;">
+                <h1>GreenTera</h1>
+            </div>
+            <nav class="navbar" aria-label="Navigasi utama">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="dashboard" aria-label="Dashboard">Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-page="waste-management" aria-label="Kelola Sampah">Kelola Sampah</a></li>
+                    <li><a href="#" class="nav-link" data-page="eco-tree" aria-label="Pohon Hijau">Pohon Hijau</a></li>
+                    <li><a href="#" class="nav-link" data-page="education" aria-label="Edukasi">Edukasi</a></li>
+                    <li><a href="#" class="nav-link" data-page="vouchers" aria-label="Voucher Pulsa">Voucher Pulsa</a></li>
+                    <li><a href="#" class="nav-link" data-page="leaderboard" aria-label="Leaderboard">Leaderboard</a></li>
+                    <li><a href="#" class="nav-link" data-page="profile" aria-label="Profil">Profil</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button id="login-btn" class="btn btn-outline" aria-label="Masuk ke akun">Masuk</button>
+                <button id="register-btn" class="btn btn-primary" aria-label="Daftar akun baru">Daftar</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Login Modal -->
+        <div id="login-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="login-title">
+            <div class="modal-content">
+                <button class="close" aria-label="Tutup modal login">&times;</button>
+                <h2 id="login-title">Masuk ke GreenTera</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required aria-required="true">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" aria-label="Submit form login">Masuk</button>
+                </form>
+                <div class="auth-divider">
+                    <span>atau</span>
+                </div>
+                <button class="btn btn-google btn-full" aria-label="Masuk dengan Google">
+                    <i class="fab fa-google" aria-hidden="true"></i> Masuk dengan Google
+                </button>
+                <p class="auth-switch">Belum punya akun? <a href="#" id="switch-to-register" aria-label="Buka form pendaftaran">Daftar di sini</a></p>
+            </div>
+        </div>
+
+        <!-- Register Modal -->
+        <div id="register-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="register-title">
+            <div class="modal-content">
+                <button class="close" aria-label="Tutup modal pendaftaran">&times;</button>
+                <h2 id="register-title">Daftar GreenTera</h2>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-name">Nama Lengkap</label>
+                        <input type="text" id="register-name" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-location">Domisili</label>
+                        <input type="text" id="register-location" required aria-required="true">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" aria-label="Submit form pendaftaran">Daftar</button>
+                </form>
+                <p class="auth-switch">Sudah punya akun? <a href="#" id="switch-to-login" aria-label="Buka form login">Masuk di sini</a></p>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <section id="dashboard" class="page active" aria-labelledby="dashboard-title">
+            <div class="container">
+                <h2 class="page-title" id="dashboard-title">Dashboard</h2>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card summary-card">
+                        <h3>Ringkasan</h3>
+                        <div class="summary-content">
+                            <div class="summary-item">
+                                <span class="summary-label">Total Poin</span>
+                                <span class="summary-value" id="total-points">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Level</span>
+                                <span class="summary-value" id="user-level">Bronze</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Total Setoran</span>
+                                <span class="summary-value" id="total-waste">0 kg</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Pohon Tumbuh</span>
+                                <span class="summary-value" id="trees-grown">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Streak Aktif</span>
+                                <span class="summary-value" id="streak">0 hari</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card eco-tree-card">
+                        <h3>Pohon Hijau</h3>
+                        <div class="eco-tree-container">
+                            <div class="tree-visualization" id="tree-visualization" aria-label="Visualisasi pohon hijau saat ini">
+                                🌱
+                            </div>
+                            <div class="tree-info">
+                                <p>Eco XP: <span id="eco-xp">0</span>/1000</p>
+                                <p>Tahap: <span id="tree-stage">Bibit</span></p>
+                                <button id="claim-tree-btn" class="btn btn-success" disabled aria-label="Klaim bonus pohon">Klaim Bonus Pohon</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card quick-actions-card">
+                        <h3>Aksi Cepat</h3>
+                        <div class="quick-actions">
+                            <button class="quick-action-btn" data-action="scan-waste" aria-label="Scan sampah dengan kamera">
+                                <i class="fas fa-camera" aria-hidden="true"></i>
+                                <span>Scan Sampah</span>
+                            </button>
+                            <button class="quick-action-btn" data-action="manual-deposit" aria-label="Input setoran sampah manual">
+                                <i class="fas fa-edit" aria-hidden="true"></i>
+                                <span>Input Manual</span>
+                            </button>
+                            <button class="quick-action-btn" data-action="education" aria-label="Buka halaman edukasi">
+                                <i class="fas fa-book" aria-hidden="true"></i>
+                                <span>Edukasi & Kuis</span>
+                            </button>
+                            <button class="quick-action-btn" data-action="redeem-voucher" aria-label="Tukar poin dengan voucher">
+                                <i class="fas fa-gift" aria-hidden="true"></i>
+                                <span>Redeem Voucher</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card calendar-card">
+                        <h3>Kalender Aktivitas</h3>
+                        <div class="calendar-container">
+                            <div class="calendar-header">
+                                <button id="prev-month" aria-label="Bulan sebelumnya">
+                                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                                </button>
+                                <h4 id="current-month">Januari 2023</h4>
+                                <button id="next-month" aria-label="Bulan selanjutnya">
+                                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Kalender aktivitas setoran sampah">
+                                <!-- Calendar will be generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Waste Management Page -->
+        <section id="waste-management" class="page" aria-labelledby="waste-management-title">
+            <div class="container">
+                <h2 class="page-title" id="waste-management-title">Kelola Sampah</h2>
+                <div class="waste-management-tabs" role="tablist" aria-label="Jenis pengelolaan sampah">
+                    <button class="tab-btn active" data-tab="scan-waste" role="tab" aria-selected="true" aria-controls="scan-waste-tab">Scan Sampah</button>
+                    <button class="tab-btn" data-tab="manual-deposit" role="tab" aria-selected="false" aria-controls="manual-deposit-tab">Input Manual</button>
+                    <button class="tab-btn" data-tab="deposit-history" role="tab" aria-selected="false" aria-controls="deposit-history-tab">Riwayat Setoran</button>
+                </div>
+
+                <div class="tab-content active" id="scan-waste-tab" role="tabpanel" aria-labelledby="scan-waste">
+                    <div class="scan-container">
+                        <div class="camera-preview" id="camera-preview" aria-label="Pratinjau kamera untuk scan sampah">
+                            <p>Kamera tidak tersedia</p>
+                        </div>
+                        <div class="scan-controls">
+                            <button id="start-camera" class="btn btn-primary" aria-label="Aktifkan kamera untuk scan sampah">Aktifkan Kamera</button>
+                            <button id="capture-waste" class="btn btn-success" disabled aria-label="Capture gambar sampah">Capture Sampah</button>
+                            <button id="simulate-scan" class="btn btn-outline" aria-label="Simulasi scan sampah">Simulasi Scan</button>
+                        </div>
+                        <div class="scan-results" id="scan-results" aria-live="polite">
+                            <!-- Results will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="manual-deposit-tab" role="tabpanel" aria-labelledby="manual-deposit">
+                    <form id="manual-deposit-form">
+                        <div class="form-group">
+                            <label for="waste-type">Jenis Sampah</label>
+                            <select id="waste-type" required aria-required="true">
+                                <option value="">Pilih Jenis Sampah</option>
+                                <option value="organic">Sampah Organik</option>
+                                <option value="plastic">Sampah Plastik</option>
+                                <option value="metal">Sampah Logam</option>
+                                <option value="paper">Sampah Kertas</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="waste-amount">Jumlah/Berat (kg)</label>
+                            <input type="number" id="waste-amount" step="0.1" min="0.1" required aria-required="true">
+                        </div>
+                        <button type="submit" class="btn btn-primary" aria-label="Simpan setoran sampah">Simpan Setoran</button>
+                    </form>
+                </div>
+
+                <div class="tab-content" id="deposit-history-tab" role="tabpanel" aria-labelledby="deposit-history">
+                    <div class="history-container">
+                        <table class="history-table" aria-label="Riwayat setoran sampah">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Tanggal</th>
+                                    <th scope="col">Jenis Sampah</th>
+                                    <th scope="col">Jumlah</th>
+                                    <th scope="col">Poin Didapat</th>
+                                </tr>
+                            </thead>
+                            <tbody id="deposit-history-body">
+                                <!-- History will be populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Eco Tree Page -->
+        <section id="eco-tree" class="page" aria-labelledby="eco-tree-title">
+            <div class="container">
+                <h2 class="page-title" id="eco-tree-title">Pohon Hijau</h2>
+                <div class="eco-tree-page">
+                    <div class="tree-progress">
+                        <div class="tree-visualization-large" id="tree-visualization-large" aria-label="Visualisasi besar pohon hijau">
+                            🌱
+                        </div>
+                        <div class="progress-info">
+                            <h3>Progress Pohon Hijau</h3>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="1000" aria-label="Progress Eco XP">
+                                    <div class="progress-fill" id="eco-progress-fill"></div>
+                                </div>
+                                <span class="progress-text" id="eco-progress-text">0/1000 Eco XP</span>
+                            </div>
+                            <p>Tahap: <span id="tree-stage-large">Bibit</span></p>
+                            <p>Bonus yang akan didapat: <strong>200 Poin</strong></p>
+                            <button id="claim-tree-large" class="btn btn-success" disabled aria-label="Klaim bonus pohon besar">Klaim Bonus Pohon</button>
+                        </div>
+                    </div>
+                    <div class="tree-history">
+                        <h3>Riwayat Pohon Tumbuh</h3>
+                        <div class="tree-history-list" id="tree-history-list" aria-label="Daftar riwayat pertumbuhan pohon">
+                            <!-- Tree history will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Page -->
+        <section id="education" class="page" aria-labelledby="education-title">
+            <div class="container">
+                <h2 class="page-title" id="education-title">Edukasi & Kuis</h2>
+                <div class="education-tabs" role="tablist" aria-label="Jenis konten edukasi">
+                    <button class="tab-btn active" data-tab="articles" role="tab" aria-selected="true" aria-controls="articles-tab">Artikel Edukasi</button>
+                    <button class="tab-btn" data-tab="quizzes" role="tab" aria-selected="false" aria-controls="quizzes-tab">Kuis</button>
+                </div>
+
+                <div class="tab-content active" id="articles-tab" role="tabpanel" aria-labelledby="articles">
+                    <div class="articles-container" id="articles-container">
+                        <!-- Articles will be populated by JS -->
+                    </div>
+                </div>
+
+                <div class="tab-content" id="quizzes-tab" role="tabpanel" aria-labelledby="quizzes">
+                    <div class="quizzes-container" id="quizzes-container">
+                        <!-- Quizzes will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vouchers Page -->
+        <section id="vouchers" class="page" aria-labelledby="vouchers-title">
+            <div class="container">
+                <h2 class="page-title" id="vouchers-title">Voucher Pulsa</h2>
+                <div class="vouchers-page">
+                    <div class="points-balance">
+                        <h3>Saldo Poin Anda</h3>
+                        <div class="points-display">
+                            <span id="points-balance">0</span> Poin
+                        </div>
+                    </div>
+
+                    <div class="voucher-options">
+                        <h3>Tukar Poin dengan Voucher Pulsa</h3>
+                        <div class="voucher-cards">
+                            <div class="voucher-card">
+                                <h4>Voucher Pulsa 10.000</h4>
+                                <p class="voucher-price">100 Poin</p>
+                                <button class="btn btn-primary redeem-btn" data-voucher="pulsa_10k" aria-label="Tukar 100 poin untuk voucher pulsa 10.000">Tukar</button>
+                            </div>
+                            <div class="voucher-card">
+                                <h4>Voucher Pulsa 20.000</h4>
+                                <p class="voucher-price">200 Poin</p>
+                                <button class="btn btn-primary redeem-btn" data-voucher="pulsa_20k" aria-label="Tukar 200 poin untuk voucher pulsa 20.000">Tukar</button>
+                            </div>
+                            <div class="voucher-card">
+                                <h4>Voucher Pulsa 50.000</h4>
+                                <p class="voucher-price">500 Poin</p>
+                                <button class="btn btn-primary redeem-btn" data-voucher="pulsa_50k" aria-label="Tukar 500 poin untuk voucher pulsa 50.000">Tukar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="voucher-history">
+                        <h3>Riwayat Penukaran Voucher</h3>
+                        <table class="history-table" aria-label="Riwayat penukaran voucher pulsa">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Tanggal</th>
+                                    <th scope="col">Jenis Voucher</th>
+                                    <th scope="col">Kode Voucher</th>
+                                    <th scope="col">Poin Digunakan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="voucher-history-body">
+                                <!-- Voucher history will be populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard Page -->
+        <section id="leaderboard" class="page" aria-labelledby="leaderboard-title">
+            <div class="container">
+                <h2 class="page-title" id="leaderboard-title">Leaderboard</h2>
+                <div class="leaderboard-container">
+                    <div class="leaderboard-tabs" role="tablist" aria-label="Periode leaderboard">
+                        <button class="tab-btn active" data-tab="weekly" role="tab" aria-selected="true" aria-controls="weekly-tab">Mingguan</button>
+                        <button class="tab-btn" data-tab="monthly" role="tab" aria-selected="false" aria-controls="monthly-tab">Bulanan</button>
+                        <button class="tab-btn" data-tab="all-time" role="tab" aria-selected="false" aria-controls="all-time-tab">Sepanjang Masa</button>
+                    </div>
+
+                    <div class="tab-content active" id="weekly-tab" role="tabpanel" aria-labelledby="weekly">
+                        <div class="leaderboard-list" id="weekly-leaderboard" aria-label="Leaderboard mingguan">
+                            <!-- Weekly leaderboard will be populated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="monthly-tab" role="tabpanel" aria-labelledby="monthly">
+                        <div class="leaderboard-list" id="monthly-leaderboard" aria-label="Leaderboard bulanan">
+                            <!-- Monthly leaderboard will be populated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="all-time-tab" role="tabpanel" aria-labelledby="all-time">
+                        <div class="leaderboard-list" id="all-time-leaderboard" aria-label="Leaderboard sepanjang masa">
+                            <!-- All-time leaderboard will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section id="profile" class="page" aria-labelledby="profile-title">
+            <div class="container">
+                <h2 class="page-title" id="profile-title">Profil Saya</h2>
+                <div class="profile-page">
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar" aria-hidden="true">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="profile-info">
+                                <h3 id="profile-name">Nama User</h3>
+                                <p id="profile-email">user@example.com</p>
+                                <p id="profile-location">Domisili</p>
+                            </div>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Level</span>
+                                <span class="stat-value" id="profile-level">Bronze</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Total Poin</span>
+                                <span class="stat-value" id="profile-points">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Total Sampah</span>
+                                <span class="stat-value" id="profile-waste">0 kg</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Pohon Tumbuh</span>
+                                <span class="stat-value" id="profile-trees">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button class="btn btn-outline" id="edit-profile-btn" aria-label="Edit profil pengguna">Edit Profil</button>
+                        <button class="btn btn-danger" id="logout-btn" aria-label="Keluar dari akun">Keluar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 GreenTera - Kelola Sampah, Dapatkan Reward. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+</html>
